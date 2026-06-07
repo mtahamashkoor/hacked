@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚨 CRITICAL SECURITY BREACH 🚨</title>
+    <style>
+        body {
+            background-color: #050505;
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            padding: 30px;
+            border: 2px solid #00ff00;
+            box-shadow: 0 0 20px #00ff00;
+            border-radius: 5px;
+            background: rgba(10, 10, 10, 0.9);
+            max-width: 500px;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #ff3333;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #ff3333;
+        }
+
+        .warning-text {
+            color: #ffcc00;
+            font-weight: bold;
+        }
+
+        .btn {
+            background-color: #ff3333;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 20px;
+            box-shadow: 0 0 15px #ff3333;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .btn:hover {
+            background-color: #ff5555;
+            box-shadow: 0 0 25px #ff5555;
+        }
+
+        /* Terminal screen during "hack" */
+        #hack-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: black;
+            z-index: 999;
+            color: #00ff00;
+            box-sizing: border-box;
+            padding: 40px;
+            text-align: left;
+            font-size: 1.1rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 100%;
+            background-color: #222;
+            border: 1px solid #00ff00;
+            margin-top: 10px;
+            height: 25px;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background-color: #00ff00;
+            transition: width 0.1s linear;
+        }
+
+        /* Matrix background canvas */
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.15;
+        }
+
+        /* Reveal reveal screen */
+        #troll-content {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #111;
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .spin {
+            animation: spin 3s linear infinite;
+            width: 250px;
+            border-radius: 50%;
+            box-shadow: 0 0 30px #00ffff;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrix"></canvas>
+
+    <div class="container" id="main-box">
+        <h1>⚠️ SYSTEM ALERT ⚠️</h1>
+        <p class="warning-text">An unauthorized connection to your device has been detected from this Group Chat link.</p>
+        <p>A remote access trojan (RAT) is attempting to download your local chat database and media files.</p>
+        <button class="btn" onclick="startHack()">DISCONNECT DEVICE</button>
+    </div>
+
+    <div id="hack-screen">
+        <div id="terminal-output"></div>
+        <div class="progress-bar" id="progress-container" style="display:none;">
+            <div class="progress-fill" id="fill"></div>
+        </div>
+    </div>
+
+    <div id="troll-content">
+        <img class="spin" src="https://media.giphy.com/media/Ju7l5y9osyymQ/giphy.gif" alt="Rickroll">
+        <h1 style="color: #00ffff; margin-top: 20px; font-size: 3rem; text-shadow: 0 0 10px #00ffff;">YOU GOT FOOLED! 💀</h1>
+        <p style="color: #fff; font-size: 1.5rem;">Your heart rate just spiked, didn't it?</p>
+        <p style="color: #888;">Go back to the chat and claim your prize.</p>
+    </div>
+
+    <script>
+        // Matrix Background Effect
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const rainDrops = Array(Math.floor(columns)).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#0F0';
+            ctx.font = fontSize + 'px monospace';
+            for (let i = 0; i < rainDrops.length; i++) {
+                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+                if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    rainDrops[i] = 0;
+                }
+                rainDrops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 30);
+
+        // Simulated Hack Sequence
+        const terminal = document.getElementById('terminal-output');
+        
+        // Gathers actual basic device details to freak them out
+        const userAgent = navigator.userAgent;
+        let os = "Unknown OS";
+        if (userAgent.indexOf("Win") != -1) os = "Windows OS";
+        if (userAgent.indexOf("Mac") != -1) os = "MacOS";
+        if (userAgent.indexOf("Linux") != -1) os = "Linux";
+        if (userAgent.indexOf("Android") != -1) os = "Android Device";
+        if (userAgent.indexOf("like Mac") != -1) os = "iOS Device";
+
+        const lines = [
+            "[!] CRITICAL: Disconnect failed. Root access established.",
+            "[+] Target Device detected: " + os,
+            "[+] Extracting browser metadata...",
+            "[+] Injecting payload into local storage...",
+            "[!] bypass_firewall.sh executed successfully.",
+            "[+] Fetching local IP configurations...",
+            "[+] EXTRATING RECENT GROUP CHAT IMAGES...",
+            "[⚠️] DOWNLOADING DEVICE CAMERA ROLL - DO NOT CLOSE BROWSER [⚠️]"
+        ];
+
+        let lineIndex = 0;
+
+        function printLine() {
+            if (lineIndex < lines.length) {
+                terminal.innerHTML += lines[lineIndex] + "<br><br>";
+                lineIndex++;
+                setTimeout(printLine, 900); // Time between lines
+            } else {
+                // Show progress bar after text lines
+                document.getElementById('progress-container').style.display = 'block';
+                startProgressBar();
+            }
+        }
+
+        function startHack() {
+            document.getElementById('main-box').style.display = 'none';
+            document.getElementById('hack-screen').style.display = 'block';
+            printLine();
+        }
+
+        function startProgressBar() {
+            let fill = document.getElementById('fill');
+            let width = 0;
+            let interval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    setTimeout(triggerTroll, 500);
+                } else {
+                    width += 2;
+                    fill.style.width = width + '%';
+                }
+            }, 60); // Speed of progress bar
+        }
+
+        function triggerTroll() {
+            document.getElementById('hack-screen').style.display = 'none';
+            document.getElementById('troll-content').style.display = 'flex';
+            
+            // Popups to finish them off
+            alert("🚨 EXFILTRATION COMPLETE. Your device is now mine.");
+            alert("...Just playing! Your device is perfectly fine. 😂");
+            alert("Go tell the group chat how badly you panicked.");
+        }
+    </script>
+</body>
+</html>
